@@ -1,0 +1,25 @@
+# ─────────────────────────────────────────
+# iFood Case Técnico — requirements.txt
+# Testado com Python 3.10 / Databricks Serverless
+# ─────────────────────────────────────────
+
+# Processamento distribuído
+# PySpark 4.1 é provido pelo Databricks Serverless — não instalar manualmente
+# pyspark==4.1.0
+
+# Modelagem
+xgboost==3.2.0
+
+# ML utilitários
+scikit-learn>=1.3.0
+
+# Análise de dados
+pandas>=2.0.0
+numpy>=1.24.0
+
+# Visualização
+matplotlib>=3.7.0
+seaborn>=0.12.0
+
+# Leitura de arquivos Office (opcional — apenas se necessário fora do Databricks)
+# python-pptx>=0.6.21

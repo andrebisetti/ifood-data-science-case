@@ -1,0 +1,25 @@
+# Dados brutos (não versionar)
+data/raw/*.json
+data/raw/*.csv
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyc
+.Python
+env/
+venv/
+.env
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Databricks
+.databricks/
+
+# Mac
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
