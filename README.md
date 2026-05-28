@@ -63,39 +63,39 @@ ifood-case/
 ```
 ┌─────────────────────────────────────────────────────────────────────┐
 │  NOTEBOOK 1 — DATA PROCESSING (PySpark / Databricks)                │
-│                                                                      │
+│                                                                     │
 │  1. Carregamento ──► 2. EDA + Qualidade ──► 3. Tratamentos          │
-│                                                                      │
-│  Tratamentos aplicados:                                              │
+│                                                                     │
+│  Tratamentos aplicados:                                             │
 │  · age = 118 → NULL  (código de missing: 2.175 clientes, 12,8%)     │
-│  · 2.962 duplicatas em "offer completed" removidas                   │
-│  · has_email removida (constante: 100% das ofertas)                  │
-│                                                                      │
-│  4. Feature Engineering (point-in-time)                              │
-│  · RFM · Engajamento · Comportamento por tipo · Interações           │
-│  · Calculadas com dados anteriores ao received_day de cada oferta    │
-│  · Elimina temporal leakage — modelo opera como em produção          │
-│                                                                      │
-│  Output: analytical_dataset.parquet                                  │
-│  76.277 registros · 42 features                                      │
+│  · 2.962 duplicatas em "offer completed" removidas                  │
+│  · has_email removida (constante: 100% das ofertas)                 │
+│                                                                     │
+│  4. Feature Engineering (point-in-time)                             │
+│  · RFM · Engajamento · Comportamento por tipo · Interações          │
+│  · Calculadas com dados anteriores ao received_day de cada oferta   │
+│  · Elimina temporal leakage — modelo opera como em produção         │
+│                                                                     │
+│  Output: analytical_dataset.parquet                                 │
+│  76.277 registros · 42 features                                     │
 └─────────────────────────────────────────────────────────────────────┘
                                │
                                ▼
 ┌─────────────────────────────────────────────────────────────────────┐
 │  NOTEBOOK 2 — MODELING (Pandas + XGBoost)                           │
-│                                                                      │
-│  1. Filtros                                                          │
-│  · Remove ofertas informacionais (converted = 0 por design)          │
+│                                                                     │
+│  1. Filtros                                                         │
+│  · Remove ofertas informacionais (converted = 0 por design)         │
 │  · Remove features constantes e correlacionadas (|r| > 0.85)        │
-│  · 61.042 registros · 29 features finais                             │
-│                                                                      │
-│  2. Split por cliente (GroupShuffleSplit)                            │
-│  · Train 60% | Val 20% | Test 20%                                    │
-│  · Zero overlap entre conjuntos — sem client leakage                 │
-│                                                                      │
-│  3. XGBoost com early stopping                                       │
-│                                                                      │
-│  4. Avaliação: AUC · Lift · Confusion Matrix · SHAP                  │
+│  · 61.042 registros · 29 features finais                            │
+│                                                                     │
+│  2. Split por cliente (GroupShuffleSplit)                           │
+│  · Train 60% | Val 20% | Test 20%                                   │
+│  · Zero overlap entre conjuntos — sem client leakage                │
+│                                                                     │
+│  3. XGBoost com early stopping                                      │
+│                                                                     │
+│  4. Avaliação: AUC · Lift · Confusion Matrix · SHAP                 │
 └─────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -116,8 +116,8 @@ ifood-case/
 | Corte por score | Conversões capturadas | Lift vs. aleatório |
 |---|---|---|
 | Top 30% | 52% das conversões | **1,73×** |
-| Top 53% | 80% das conversões | — |
-| Top 65% | 90% das conversões | — |
+| Top 53% | 80% das conversões | **1,51×** |
+| Top 65% | 90% das conversões | **1,38×** |
 
 ### Cenário de Impacto
 
@@ -170,10 +170,10 @@ O dataset processado será salvo automaticamente em:
 ```
 1. Abra notebooks/1_data_processing.ipynb no Databricks
 2. Conecte ao Serverless compute
-3. Execute Run All  (~20 minutos)
+3. Execute Run All  (~5 minutos)
 
 4. Abra notebooks/2_modeling.ipynb
-5. Execute Run All  (~5 minutos)
+5. Execute Run All  (~2 minutos)
 ```
 
 > **Nota:** Os notebooks foram desenvolvidos e testados no Databricks com PySpark 4.1 e XGBoost 3.2. O Notebook 2 usa Pandas + XGBoost (sklearn API) — adequado para o volume final de 61k registros.
@@ -222,4 +222,4 @@ O valor do desconto (`discount_value`) tem impacto quase neutro na conversão. O
 
 ---
 
-*Desenvolvido por André — Maio 2026*
+*Desenvolvido por André Bisetti — Maio 2026*
