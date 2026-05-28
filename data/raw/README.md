@@ -7,9 +7,9 @@ Os arquivos de dados são fornecidos pelo iFood como parte do case técnico.
 O case técnico referencia as seguintes URLs para download:
 
 ```
-s3://ds-technical-evaluation-source/profile.json
-s3://ds-technical-evaluation-source/offers.json
-s3://ds-technical-evaluation-source/transactions.json
+https://ds-technical-evaluation-source.s3.us-east-1.amazonaws.com/customers.json
+https://ds-technical-evaluation-source.s3.us-east-1.amazonaws.com/offers.json
+https://ds-technical-evaluation-source.s3.us-east-1.amazonaws.com/transactions.json
 ```
 
 > **Nota:** As URLs acima estavam inativas no momento da execução deste case.
